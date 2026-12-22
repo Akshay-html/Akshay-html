@@ -27,4 +27,4 @@ Interested in how AI and software work under the hood — learning by building.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Akshay-html/Akshay-html/output/github-contribution-grid-snake-dark.svg">
   <img alt="Snake animation across my GitHub contributions" src="https://raw.githubusercontent.com/Akshay-html/Akshay-html/output/github-contribution-grid-snake.svg">
-</picture>picture>
+</picture>
