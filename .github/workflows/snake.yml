@@ -1,0 +1,15 @@
+{
+  "name":"Contribution snake",
+  "on":{"schedule":[{"cron":"17 0 * * *"}],"workflow_dispatch":{},"push":{"branches":["main"]}},
+  "permissions":{"contents":"write"},
+  "jobs":{
+    "generate":{
+      "runs-on":"ubuntu-latest",
+      "timeout-minutes":5,
+      "steps":[
+        {"name":"Generate SVGs","uses":"Platane/snk/svg-only@v3","with":{"github_user_name":"${{ github.repository_owner }}","outputs":"dist/github-contribution-grid-snake.svg\ndist/github-contribution-grid-snake-dark.svg?palette=github-dark"}},
+        {"name":"Publish SVGs","env":{"GITHUB_TOKEN":"${{ secrets.GITHUB_TOKEN }}"},"run":"cd dist\ngit init\ngit checkout --orphan output\ngit config user.name 'github-actions[bot]'\ngit config user.email '41898282+github-actions[bot]@users.noreply.github.com'\ngit add .\ngit commit -m 'Update contribution animation'\ngit push --force \"https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git\" output"}
+      ]
+    }
+  }
+}
